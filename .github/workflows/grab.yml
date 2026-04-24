@@ -1,0 +1,11 @@
+name: Grab File
+on: workflow_dispatch
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - run: wget https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-windows-x86-64-avx2.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stockfish
+          path: stockfish-windows-x86-64-avx2.zip
